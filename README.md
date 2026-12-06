@@ -1,4 +1,4 @@
-﻿# The Address Restaurant
+# The Address Restaurant
 
 Open index.html in Chrome. This is a static HTML, CSS and JavaScript website preview for a café and restaurant. It uses local WebP assets and needs no build step.
 
@@ -49,7 +49,7 @@ Use the family dining campaign images for the hero. The generated day and night 
 
 ## Menu cards
 
-Use square photo tiles with the dish name below. Open the dish details with the plus button to see the price. Keep two rows on desktop and one row on short phones. The position slider advances by column. The previous side-by-side design is catalogued in the component variants guide. [DoorDash menu reference](https://www.doordash.com/store/kinky-lizard-espresso-east-perth-33168969/)
+Use square photo tiles with the dish name below. Open the dish details with the plus button to see the price. Keep two rows on desktop. On phones, use up to three rows when the existing square photo size, captions and slider fit above the dock. Use fewer rows when the viewport is short or the result set is small. The position slider advances by column. The previous side-by-side design is catalogued in the component variants guide. [DoorDash menu reference](https://www.doordash.com/store/kinky-lizard-espresso-east-perth-33168969/)
 
 ## Current palette
 

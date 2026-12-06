@@ -484,6 +484,16 @@ html[data-motion=reduced] .theme-choices::before{transition:none}
 @media(max-width:670px){
   .food-grid.menu-enhanced,.food-grid.menu-enhanced[data-single]{grid-auto-columns:var(--tile-size)}
   .menu-enhanced{--tile-size:clamp(105px,min(41vw,calc((100dvh - 306px) / 2)),194px)}
+  .menu-section{justify-content:flex-start;gap:5px}
+  .menu-section>.section-head,.menu-section>.menu-toolbar,.menu-section>.filter-status{margin:0}
+  .menu-section .menu-search{padding-inline:8px;gap:5px}
+  .menu-section .menu-search input{min-height:38px}
+  .menu-section .filter-status{font-size:.8rem;line-height:1.35;min-height:1.35em}
+  .menu-section .menu-position{padding-top:0}
+  .menu-section .menu-position input{margin-block:0}
+  .food-grid.menu-enhanced{grid-template-rows:auto}
+  .food-grid.menu-enhanced[data-mobile-rows="2"]{grid-template-rows:repeat(2,auto)}
+  .food-grid.menu-enhanced[data-mobile-rows="3"]{grid-template-rows:repeat(3,auto)}
 }
 
 @media(min-width:671px){

@@ -117,9 +117,6 @@ function updateMenu() {
   if (suggested) for (const dish of shown) grid.append(dish);
   else for (const dish of dishes) grid.append(dish);
   grid.toggleAttribute('data-single', shown.length === 1);
-  updateMenuLayout(shown.length);
-  grid.scrollTo({ left: 0, behavior: 'instant' });
-  updateMenuStops();
   const count = new Intl.NumberFormat(root.lang).format(shown.length);
   const counts = {
     en: `${count} menu ${shown.length === 1 ? 'item' : 'items'} shown.`,
@@ -127,6 +124,9 @@ function updateMenu() {
     es: `Platos mostrados: ${count}`, fr: `Articles affichés : ${count}`, zh: `显示 ${count} 项菜单内容`,
   };
   get('filter-status').textContent = suggested ? translate('Improve words for better results.') : counts[root.lang];
+  updateMenuLayout(shown.length);
+  grid.scrollTo({ left: 0, behavior: 'instant' });
+  updateMenuStops();
 }
 
 filters.forEach(button => button.addEventListener('click', () => {
@@ -169,11 +169,29 @@ function updateMenuLayout(count) {
     : 0;
   const useTwoRows = twoRowSize > oneRowSize + 24;
   const size = useTwoRows ? twoRowSize : oneRowSize;
-  const fits = size >= (desktop ? 145 : 110);
+  const fits = (desktop || count <= 2) && size >= (desktop ? 145 : 110);
   grid.toggleAttribute('data-fit', fits);
-  grid.toggleAttribute('data-stack', fits ? useTwoRows : count > 2);
   if (fits) grid.style.setProperty('--fit-tile-size', `${Math.floor(size)}px`);
   else grid.style.removeProperty('--fit-tile-size');
+  if (desktop) {
+    grid.toggleAttribute('data-stack', fits ? useTwoRows : count > 2);
+    return;
+  }
+  const section = grid.closest('.menu-section');
+  const sectionStyle = getComputedStyle(section);
+  const top = grid.getBoundingClientRect().top - section.getBoundingClientRect().top;
+  const slider = position.parentElement.getBoundingClientRect().height;
+  const clearance = parseFloat(sectionStyle.paddingBottom) + parseFloat(sectionStyle.rowGap);
+  const available = window.innerHeight - top - slider - clearance;
+  const gridStyle = getComputedStyle(grid);
+  const tile = parseFloat(gridStyle.gridAutoColumns);
+  const captions = [...grid.querySelectorAll('article:not([hidden]) > div')];
+  const captionHeight = Math.max(0, ...captions.map(caption =>
+    caption.querySelector('h3').getBoundingClientRect().height + parseFloat(getComputedStyle(caption).paddingTop)));
+  const gapBetweenRows = parseFloat(gridStyle.rowGap);
+  const rowsThatFit = Math.floor((available + gapBetweenRows) / (tile + captionHeight + gapBetweenRows));
+  const rowLimit = count >= 6 ? 3 : count >= 3 ? 2 : 1;
+  grid.dataset.mobileRows = String(Math.max(1, Math.min(rowLimit, rowsThatFit)));
 }
 
 function resizeMenu() {
