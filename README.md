@@ -57,7 +57,7 @@ Compare early and settled views at 390 × 844 and 1440 × 900. Verify both theme
 
 ## Menu cards
 
-Use square photo tiles with the dish name below. Open the dish details with the plus button to see the price. Keep two rows on desktop. On phones, use up to three rows when the existing square photo size, captions and slider fit above the dock. Use fewer rows when the viewport is short or the result set is small. The position slider advances by column. The previous side-by-side design is catalogued in the component variants guide. [DoorDash menu reference](https://www.doordash.com/store/kinky-lizard-espresso-east-perth-33168969/)
+Use square photo tiles with the dish name below. Open the dish details with the plus button to see the price. Keep two rows on desktop. On phones, add rows before sending items sideways, up to three rows when the existing square photos, captions and slider fit above the dock. Use the horizontal slider only when items still overflow. The previous side-by-side design is catalogued in the component variants guide. [DoorDash menu reference](https://www.doordash.com/store/kinky-lizard-espresso-east-perth-33168969/)
 
 ## Current palette
 

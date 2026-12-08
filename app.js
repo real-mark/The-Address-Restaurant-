@@ -190,7 +190,8 @@ function updateMenuLayout(count) {
     caption.querySelector('h3').getBoundingClientRect().height + parseFloat(getComputedStyle(caption).paddingTop)));
   const gapBetweenRows = parseFloat(gridStyle.rowGap);
   const rowsThatFit = Math.floor((available + gapBetweenRows) / (tile + captionHeight + gapBetweenRows));
-  const rowLimit = count >= 6 ? 3 : count >= 3 ? 2 : 1;
+  const columnsThatFit = Math.max(1, Math.floor((width + gap + 0.5) / (tile + gap)));
+  const rowLimit = Math.min(3, Math.ceil(count / columnsThatFit));
   grid.dataset.mobileRows = String(Math.max(1, Math.min(rowLimit, rowsThatFit)));
 }
 
