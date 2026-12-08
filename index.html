@@ -9,7 +9,10 @@
 <title>The Address Restaurant — Café & Kitchen</title>
 <script>
 try {
-  if (localStorage.getItem('address-theme') === 'light') document.documentElement.dataset.theme = 'light';
+  if (localStorage.getItem('address-theme') === 'light') {
+    document.documentElement.dataset.theme = 'light';
+    document.querySelector('meta[name="theme-color"]').content = '#edf2f4';
+  }
 } catch {}
 </script>
 <link rel="stylesheet" href="style.css">
@@ -21,11 +24,15 @@ try {
 <header class="header"><a class="brand" href="#top"><img src="assets/address-logo.png" alt="The Address Restaurant"></a><nav aria-label="Main"><a href="#menu">Menu</a><a href="#about">The café</a><a href="#visit">Visit</a></nav><div class="header-tools"><button data-book class="head-book">Book a table</button><button id="settings" class="head-book" type="button" aria-haspopup="dialog" aria-controls="prefs">Site settings</button><button type="button" data-language class="head-book" aria-label="Language" aria-haspopup="dialog" aria-controls="prefs"><span aria-hidden="true">EN</span></button></div></header>
 <main id="main">
 <section class="hero" id="top" tabindex="-1" aria-labelledby="headline">
-<picture>
+<picture class="hero-scene">
   <source id="hero-portrait" media="(max-width: 670px), (max-width: 900px) and (orientation: portrait)" srcset="assets/hero-family-table-night-portrait.webp">
   <img src="assets/hero-family-table-night.webp" fetchpriority="high" width="1600" height="1066" alt="" class="hero-image">
 </picture>
-<div class="hero-inner"><h1 id="headline">Good food.<br><em>Stay awhile.</em></h1><div class="actions"><a class="button fill" href="#menu">Explore the menu <span aria-hidden="true">↗</span></a><button class="button outline" data-book>Book a table</button></div></div>
+<div class="hero-inner">
+  <h1 id="headline">Good food.<br><em>Stay awhile.</em></h1>
+  <p class="hero-intro">Katogo, local meals and coffee.</p>
+  <div class="actions"><a class="button fill" href="#menu">Explore the menu <span aria-hidden="true">↗</span></a><button class="button outline" data-book>Book a table</button></div>
+</div>
 </section>
 <section class="menu-section wrap" id="menu" tabindex="-1">
 <div class="section-head"><h2>On the menu</h2></div>

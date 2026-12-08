@@ -11,6 +11,7 @@ const addressSwahili = {
   'Site settings': 'Mipangilio ya tovuti',
   'Good food.': 'Chakula kizuri.',
   'Stay awhile.': 'Kaa nasi kidogo.',
+  'Katogo, local meals and coffee.': 'Katogo, vyakula vya hapa na kahawa.',
   'Explore the menu': 'Tazama menyu',
   'On the menu': 'Kwenye menyu',
   'Coffee, breakfast, and plates worth slowing down for.': 'Kahawa, kifungua kinywa na vyakula vya kufurahia polepole.',
@@ -90,6 +91,7 @@ Book a table|احجز طاولة|Reservar mesa|Réserver une table|预订餐桌
 Site settings|إعدادات الموقع|Ajustes del sitio|Paramètres du site|网站设置
 Good food.|طعام شهي.|Buena comida.|Une bonne cuisine.|美味佳肴。
 Stay awhile.|ابقَ معنا قليلاً.|Quédate un rato.|Restez un peu.|坐下来慢慢享用。
+Katogo, local meals and coffee.|كاتوغو وأطباق محلية وقهوة.|Katogo, platos locales y café.|Katogo, plats locaux et café.|卡托戈、本地菜肴和咖啡。
 Explore the menu|تصفح القائمة|Explorar el menú|Découvrir le menu|浏览菜单
 On the menu|في القائمة|En el menú|Au menu|今日菜单
 Katogo, local meals, snacks and drinks.|كاتوغو وأطباق محلية ووجبات خفيفة ومشروبات.|Katogo, platos locales, aperitivos y bebidas.|Katogo, plats locaux, en-cas et boissons.|卡托戈、本地菜肴、小吃和饮品。

@@ -423,6 +423,35 @@ html[data-motion=reduced] .theme-choices::before{transition:none}
   }
 }
 
+/* Keep the meal and the family as one focal scene. */
+.hero h1{margin-block-end:12px}
+.hero-intro{max-inline-size:30ch;margin:0 0 20px;font-size:clamp(.95rem,1.25vw,1.1rem);line-height:1.45}
+@media(min-width:671px) and (max-width:900px){
+  .hero-intro{inline-size:fit-content;padding:.25em .5em;border-radius:.3em;background:var(--paper);color:var(--ink)}
+}
+@media(max-width:670px){
+  .hero{
+    display:grid;
+    grid-template-rows:minmax(clamp(140px,34svh,290px),1fr) auto;
+    align-items:stretch;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .hero-scene{position:relative;overflow:hidden}
+  .hero-scene .hero-image{z-index:0;object-position:center 40%}
+  .hero-inner{
+    margin:0;
+    padding:clamp(14px,2.7svh,24px) max(18px,env(safe-area-inset-right))
+      calc(67px + var(--dock-bottom)) max(18px,env(safe-area-inset-left));
+  }
+  .hero h1,[data-theme="light"] .hero h1{
+    background:none;padding:0;text-shadow:none;margin-block-end:8px;
+    font-size:clamp(2.15rem,min(12.3vw,7.5svh),3.6rem);
+  }
+  .hero em{color:inherit}
+  .hero-intro{margin-block-end:14px}
+}
+
 /* Compact menu tiles. The square remains the visual anchor on every row. */
 .menu-section .section-head{margin-bottom:8px}
 .menu-section .section-head h2{font-size:clamp(1.9rem,4vw,3.35rem)}

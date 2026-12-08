@@ -47,6 +47,14 @@ Measure Hero, Menu, Café and Visit with its footer as separate viewport-sized s
 
 Use the family dining campaign images for the hero. The generated day and night artwork uses the restaurant’s blue walls, honey-toned wooden tables and black dining chairs as visual references. Use the supplied logo in the website header. Use the portrait variants for phones and portrait tablets. In the Light hero, use a neutral wall based on the brand white and gray. Base the plated chicken, rice and greens on the supplied menu photo. Use the supplied storefront photo for the café section. The logo and menu photos use the supplied assets. Stock levels, private workbook fields and delivery details are excluded.
 
+## Opening design review
+
+Show families browsing the restaurant a welcoming shared meal and give them a clear route to the menu. Use the MotionSites benchmark’s separate areas for imagery and the primary action as the composition reference. Use The Address family scene as the distinctive detail.
+
+Keep the desktop copy in the empty area next to the family. On phones, keep the photo full width and put the headline and menu link on the theme surface below it. Keep the primary action above the dock. Use charcoal and brand white for the two copy surfaces and deep red for the main action. Use a 2.15–3.6 rem display range on phones and a 3–6 rem range on wide screens. Add a short localized description drawn from the restaurant menu.
+
+Compare early and settled views at 390 × 844 and 1440 × 900. Verify both themes. Block the hero image at 320 × 568 with reduced motion and confirm that the themed fallback and menu link work. Browser checks use emulation. The booking flow is still a preview.
+
 ## Menu cards
 
 Use square photo tiles with the dish name below. Open the dish details with the plus button to see the price. Keep two rows on desktop. On phones, use up to three rows when the existing square photo size, captions and slider fit above the dock. Use fewer rows when the viewport is short or the result set is small. The position slider advances by column. The previous side-by-side design is catalogued in the component variants guide. [DoorDash menu reference](https://www.doordash.com/store/kinky-lizard-espresso-east-perth-33168969/)
