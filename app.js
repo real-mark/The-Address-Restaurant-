@@ -162,8 +162,11 @@ function updateMenuLayout(count) {
   const width = grid.clientWidth;
   const gap = parseFloat(getComputedStyle(grid).columnGap);
   const desktop = matchMedia('(min-width:671px)').matches;
+  const section = grid.closest('.menu-section');
+  // Mobile browser bars resize the visible viewport while the visitor scrolls.
+  const layoutHeight = desktop ? window.innerHeight : parseFloat(getComputedStyle(section, '::before').height);
   const fitWidth = columns => Math.floor((width - (columns - 1) * gap) / columns);
-  const oneRowSize = Math.min(fitWidth(count), window.innerHeight - (desktop ? 160 : 285), desktop ? 360 : 240);
+  const oneRowSize = Math.min(fitWidth(count), layoutHeight - (desktop ? 160 : 285), desktop ? 360 : 240);
   const twoRowSize = desktop && count >= 4
     ? Math.min(fitWidth(Math.ceil(count / 2)), (window.innerHeight - 215) / 2, 360)
     : 0;
@@ -177,12 +180,11 @@ function updateMenuLayout(count) {
     grid.toggleAttribute('data-stack', fits ? useTwoRows : count > 2);
     return;
   }
-  const section = grid.closest('.menu-section');
   const sectionStyle = getComputedStyle(section);
   const top = grid.getBoundingClientRect().top - section.getBoundingClientRect().top;
   const slider = position.parentElement.getBoundingClientRect().height;
   const clearance = parseFloat(sectionStyle.paddingBottom) + parseFloat(sectionStyle.rowGap);
-  const available = window.innerHeight - top - slider - clearance;
+  const available = layoutHeight - top - slider - clearance;
   const gridStyle = getComputedStyle(grid);
   const tile = parseFloat(gridStyle.gridAutoColumns);
   const captions = [...grid.querySelectorAll('article:not([hidden]) > div')];

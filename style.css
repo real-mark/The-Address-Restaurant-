@@ -512,8 +512,23 @@ html[data-motion=reduced] .theme-choices::before{transition:none}
 }
 @media(max-width:670px){
   .food-grid.menu-enhanced,.food-grid.menu-enhanced[data-single]{grid-auto-columns:var(--tile-size)}
-  .menu-enhanced{--tile-size:clamp(105px,min(41vw,calc((100dvh - 306px) / 2)),194px)}
-  .menu-section{justify-content:flex-start;gap:5px}
+  .menu-enhanced{--tile-size:clamp(105px,min(41vw,calc((100svh - 306px) / 2)),194px)}
+  .menu-section{
+    position:relative;
+    justify-content:flex-start;
+    gap:5px;
+    padding-block-start:max(clamp(12px,3svh,32px),env(safe-area-inset-top));
+  }
+  /* Measure the smallest viewport without changing the section's snap height. */
+  .menu-section::before{
+    content:"";
+    position:absolute;
+    inline-size:0;
+    height:100vh;
+    height:100svh;
+    visibility:hidden;
+    pointer-events:none;
+  }
   .menu-section>.section-head,.menu-section>.menu-toolbar,.menu-section>.filter-status{margin:0}
   .menu-section .menu-search{padding-inline:8px;gap:5px}
   .menu-section .menu-search input{min-height:38px}
